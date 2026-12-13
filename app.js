@@ -113,7 +113,7 @@ function categoryCard(c){
 function home(category='all'){
  const selected=C.find(c=>c.id===category);
  if(!selected){
-  $('#app').innerHTML=`<div class="hero"><div class="overline">SURVIE HARDCORE / BASE DE CONNAISSANCES</div><h1>Explore l'univers<br>Survie Hardcore.</h1><p>Choisis une catégorie pour découvrir ses objets, leurs crafts, leurs variantes et leur fonctionnement.</p></div><div class="section-label"><div class="overline">LES UNIVERS</div><h2>Choisis ton univers — 5 catégories</h2></div><div class="category-grid">${C.map(categoryCard).join('')}</div><div class="home-tip">Chaque catégorie mène à ses fiches d'objets. Les crafts et les améliorations sont regroupés dans chaque fiche.</div>`;
+  $('#app').innerHTML=`<div class="hero"><div class="overline">SURVIE HARDCORE / BASE DE CONNAISSANCES</div><h1>Explore l'univers<br>Survie Hardcore.</h1><p>Choisis une catégorie pour découvrir ses objets, leurs crafts, leurs variantes et leur fonctionnement.</p></div><div class="section-label"><div class="overline">LES UNIVERS</div><h2>Choisis ton univers — ${C.length} catégories</h2></div><div class="category-grid">${C.map(categoryCard).join('')}</div><div class="home-tip">Chaque catégorie mène à ses fiches d'objets. Les crafts et les améliorations sont regroupés dans chaque fiche.</div>`;
   return;
  }
  const list=selected.items.map(i=>({...i,categoryName:selected.name}));
